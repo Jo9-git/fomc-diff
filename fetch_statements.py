@@ -101,9 +101,12 @@ def fetch_all(delay_seconds: float = 1.0) -> list[Statement]:
             print(f"  skipped {url} (HTTP {page.status_code})")
             continue
         text = extract_statement_text(page.text)
+        if "target range for the federal funds rate" not in text.lower():
+            print(f"  skipped {url} (not a post-meeting statement)")
+            continue
         if text:
             statements.append(Statement(release_date, url, text))
-        time.sleep(delay_seconds)  # be polite to the server
+        time.sleep(delay_seconds)  
     return statements
 
 

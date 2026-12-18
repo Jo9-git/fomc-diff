@@ -105,17 +105,17 @@ class StatementArchive:
 
 if __name__ == "__main__":
     archive = StatementArchive.from_json("data/statements.json")
-    print(len(archive.statements))                    # 48
+    print(len(archive.statements))                    
     latest = archive.statements[-1]
-    print(latest.release_date)                        # 2026-10-28
-    print(archive.previous(latest.release_date).release_date)   # 2026-09-16
-    print(archive.previous(archive.statements[0].release_date)) # None
+    print(latest.release_date)                        
+    print(archive.previous(latest.release_date).release_date)   
+    print(archive.previous(archive.statements[0].release_date)) 
 
     from datetime import date as d
     ops = archive.compare(d(2026, 9, 16), d(2026, 10, 28))
-    print([pair for pair in ops if pair[0] != "equal"][:10])   # 前 10 个改动
+    print([pair for pair in ops if pair[0] != "equal"][:10])   
 
     for when, found in archive.phrase_timeline("ample reserves")[-6:]:
         print(when, found)
 
-    print(archive.rank_by_change()[:5])                        # 改动最大的 5 次会议
+    print(archive.rank_by_change()[:5])                       
