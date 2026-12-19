@@ -7,6 +7,8 @@ from datetime import date
 
 from archive import StatementArchive
 
+from diff import set_diff
+
 DATA_PATH = "data/statements.json"
 
 
@@ -53,6 +55,13 @@ def compare_meetings(archive: StatementArchive) -> None:
     changed = sum(1 for op, word in ops if op != "equal")
     print(f"\n{changed} words changed. [-removed-] {{+added+}}\n")
     print(render_diff(ops))
+    old_text = archive.get(old_date).text
+    new_text = archive.get(new_date).text
+    removed, added = set_diff(old_text, new_text)
+    print()
+    print("Set-difference baseline (ignores word order and repeats):")
+    print("  only in old: " + (", ".join(sorted(removed)) or "(none)"))
+    print("  only in new: " + (", ".join(sorted(added)) or "(none)"))
 
 
 def phrase_history(archive: StatementArchive) -> None:
