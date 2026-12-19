@@ -7,7 +7,7 @@ comparing a set-difference baseline with a longest-common-subsequence (LCS) word
 
 ```bash
 pip install -r requirements.txt
-python fetch_statements.py
+python3 fetch_statements.py
 ```
 
 `fetch_statements.py` downloads the statements linked from the
