@@ -2,16 +2,18 @@
 
 ## 1. What the system claims to do
 
-After every meeting, the Federal Open Market Committee (FOMC) releases a short policy
-statement. Consecutive statements share most of their wording, and markets react to the
-few words that change. This system shows exactly which words changed.
+**Why I built this.** As an applied economics student, I often hear that markets react to small wording changes in the Federal Reserve's FOMC statements. Reading two statements side by side, I found it surprisingly hard to spot what had actually changed.
+
+ After every meeting, the Federal Open Market Committee (FOMC) releases a short policy
+statement. Consecutive statements share most of their wording, so the few words that change are easy to miss. This system shows exactly which words changed.
 
 - **Input:** the FOMC post-meeting statements from 2021 onward (48 statements,
   2021-01-27 to 2026-12-09), downloaded from the Federal Reserve website and stored in
   `data/statements.json`.
 - **Output:** through a command-line menu (`cli.py`), the user can
   1. **compare two meetings:** a word-level diff that marks every removed word `[-like this-]`
-     and every added word `{+like this+}`;
+     and every added word `{+like this+}`; it also shows what the set-difference baseline reports,
+     so the user can compare the two methods side by side.
   2. **track a phrase:** for every meeting, whether the statement contains a phrase
      such as "ample reserves";
   3. **rank meetings by change:** meetings ordered by how many words changed from the
@@ -67,8 +69,9 @@ words. In an FOMC statement, order carries meaning. Example:
 
 The set difference reports **no change**, because both sentences use the same words. The LCS
 diff reports that "inflation" and "growth" swapped places, which reverses the meaning.
-The set difference also cannot say *where* a word changed, so it cannot show that
-"maintain" was replaced by "raise" in the opening sentence.
+
+**A real example (2026-10-28 → 2026-12-09).**
+The opening sentence changed from "decided to maintain the target range" to "decided to raise the target range" in the December statement. LCS diff marks `[-maintain-]` `{+raise+}`; set difference lists only `4-1/4` and `today` as new words; "raise" is missing. The reason is that "raise" already appeared in the October statement, in the sentence about the two members who dissented, the set difference treats it as unchanged, so the baseline misses the most important change in the statement: a rate increase. Both failure cases of the set difference are checked in the tests: `test_set_diff_misses_swapped_words_but_lcs_finds_them` and `test_set_diff_misses_repeated_words_but_lcs_finds_them`.
 
 **Why the choice matters for cost.** LCS is more expensive, but statements are short.
 
@@ -87,7 +90,7 @@ takes about 0.04 s; `rank_by_change` over all 47 consecutive pairs takes about 0
 the set difference over all 47 pairs takes about 0.004 s. LCS is roughly 150 times slower
 but still fast enough for an interactive tool at this scale. The table needs n·m cells, so
 for documents of tens of thousands of words (for example, meeting minutes) memory and time
-would become the bottleneck.
+would become the bottleneck. 
 
 ## 4. Falsification line
 
