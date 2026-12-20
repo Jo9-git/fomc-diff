@@ -43,3 +43,10 @@ def test_identical_statements_have_no_changes():
 
 def test_empty_old_statement_is_all_inserts():
     assert word_diff("", "rates rose") == [("insert", "rates"), ("insert", "rose")]
+
+
+def test_set_diff_misses_repeated_words_but_lcs_finds_them():
+    old = "rates rise rates rise"
+    new = "rates rise"
+    assert set_diff(old, new) == (set(), set())
+    assert sum(1 for op, word in word_diff(old, new) if op == "delete") == 2
