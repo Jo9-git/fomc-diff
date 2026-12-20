@@ -74,8 +74,12 @@ def phrase_history(archive: StatementArchive) -> None:
         return
     used = [when for when, found in timeline if found]
     print(f"\n'{phrase}' appears in {len(used)} of {len(timeline)} statements.")
-    for when, found in timeline:
-        print(f"  {when}  {'YES' if found else '-'}")
+    if not used:
+        print(f"'{phrase}' does not appear in any statement.")
+        return
+    print(f"  First used: {used[0]}")
+    print(f"  Last used:  {used[-1]}")
+    print("  Meetings:   " + ", ".join(str(d) for d in used))
 
 
 def biggest_changes(archive: StatementArchive) -> None:
